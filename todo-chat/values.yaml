@@ -1,0 +1,61 @@
+# Default values for todo-chat.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Backend service configuration
+backend:
+  replicaCount: 1
+  image:
+    repository: todo-app-phase2-backend # You must build and load this image into your local Kubernetes cluster
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: NodePort
+    port: 8000
+    nodePort: 30744
+  # The name of the secret containing backend environment variables
+  secrets:
+    name: "todo-chat-backend-secrets" # This can be overridden
+
+# Frontend service configuration
+frontend:
+  replicaCount: 1
+  image:
+    repository: todo-app-phase2-frontend # You must build and load this image into your local Kubernetes cluster
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 5000
+  # Environment variables for the frontend
+  env:
+    - name: NEXT_PUBLIC_API_BASE_URL
+      value: "http://192.168.49.2:30744" # Uses the Kubernetes service name for backend
+    - name: PORT
+      value: "5000"
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: "nginx" # Assuming you're using NGINX Ingress Controller
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: todo-chat.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+        - path: /api/v1
+          pathType: Prefix
+
+
+# Secrets configuration
+# These values should be base64 encoded before being put here.
+# Example: echo -n "your-secret-value" | base64
+secrets:
+  database_url: "cG9zdGdyZXNxbDovL25lb25kYl9vd25lcjpucGdfSGFPYmRpWFFsN3UwQGVwLXNoeS1mcm9zdC1hMWQzanRvdi1wb29sZXIuYXAtc291dGhlYXMKICAgICAxLmF3cy5uZW9uLnRlY2gvbmVvbmRiP3NzbG1vZGU9cmVxdWlyZSZjaGFubmVsX2JpbmRpbmc9cmVxdWlyZQ==" # Placeholder - please replace with your base64-encoded Neon DATABASE_URL
+  better_auth_secret: "YWUxYmRmMzY1M2VjYzRhNjE0Y2Q3MTc2ZTYxNjg5YjAzYzBmY2NjN2I1MDFkNWIwNDE5MzNlYmY1YTk2NGRlZg==" # Placeholder - please replace with your base64-encoded secret
+  # Placeholder -please replace with your base64-encoded Hugging Face API key

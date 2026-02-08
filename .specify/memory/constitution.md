@@ -1,55 +1,107 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+version_change: "1.2.0 -> 1.3.0"
+modified_principles:
+  - "Security First" (updated detail)
+  - "API Compatibility" (new)
+  - "Error Resilience" (new)
+  - "Custom UI Development" (new)
+added_sections: []
+removed_sections: []
+templates_requiring_updates:
+  - ".specify/templates/plan-template.md ⚠ pending"
+  - ".specify/templates/spec-template.md ⚠ pending"
+  - ".specify/templates/tasks-template.md ⚠ pending"
+  - ".specify/templates/commands/*.md ⚠ pending"
+todos: []
+-->
+# todo-app-phase2 Constitution
+
+## Project Goal
+Transform an existing console-based Todo application into a modern, multi-user, full-stack web application with persistent storage and secure authentication.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Agentic Workflow
+- You MUST strictly follow this workflow: CONSTITUTION → SPECIFY → PLAN → TASK → IMPLEMENT.
+- NO manual coding by human is allowed.
+- Specifications are the single source of truth. If ambiguity exists, UPDATE specs before implementation.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Spec-Driven Development
+- Specifications are the single source of truth for all implementation work.
+- If changes are needed, the specification must be updated before implementation begins.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Architectural Rules
+- A Monorepo structure must be respected.
+- Frontend, Backend, and Auth are logically separated.
+- Authentication logic runs ONLY on the frontend.
+- The Backend is stateless and only verifies JWTs; it does not manage session state.
+- All API endpoints require JWT authentication.
+- User data isolation is mandatory.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## Technology Stack
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- **Frontend**: Next.js 16+ (App Router)
+- **Backend**: Python FastAPI
+- **ORM**: SQLModel
+- **Database**: Neon Serverless PostgreSQL
+- **Authentication**: Better Auth (JWT)
+- **Spec System**: Spec-Kit Plus + Claude Code
 
-### [PRINCIPLE_6_NAME]
+## Security Rules
 
+- **Authentication**: A valid JWT must be sent in the `Authorization: Bearer <token>` header for every API request.
+- **Authorization**: The `user_id` in the request URL or body must match the `user_id` within the JWT payload.
+- **Error Responses**:
+  - Return `401 Unauthorized` for any request lacking a valid or unexpired JWT.
+  - Return `403 Forbidden` for any authenticated request that attempts to access another user's data.
+- **Secrets**: The shared secret for JWT signing must be managed via the `BETTER_AUTH_SECRET` environment variable.
+- **Token Expiry**: JWTs MUST be configured to expire in 100 days.
 
-[PRINCIPLE__DESCRIPTION]
+## Phase III: AI Chatbot Principles (Gemini Edition)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### 1. AI-Native Design Principle
+- All user interactions MUST be accessible via natural language. The system MUST interpret intent, not just parse commands.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### 2. Gemini API Integration
+- The system MUST use Google's Gemini API instead of OpenAI. It MUST be configured for chat completions with function calling capabilities.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### 3. Custom UI Development
+- The system MUST build custom chat interface using Next.js/Tailwind since OpenAI ChatKit is not compatible with Gemini.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### 4. MCP Tool Standardization
+- Every task operation MUST be exposed as an MCP tool with consistent parameter naming, error handling, and return formats.
+
+### 5. Stateless Architecture
+- NO conversational state in memory. All state (conversations, messages) MUST persist to the database. Each request MUST be independently processable.
+
+### 6. Agent Behavior Guidelines
+- AI agents SHOULD confirm actions, handle ambiguities gracefully, and provide helpful explanations when tool execution fails.
+
+### 7. Security First
+- All MCP tool calls MUST validate `user_id` against JWT tokens. NO tool SHOULD operate across user boundaries. Gemini API key MUST NEVER be exposed to client.
+
+### 8. Observability
+- All AI tool calls MUST be logged with inputs, outputs, and timestamps for debugging and analytics.
+
+### 9. Database Consistency
+- The system MUST extend existing schema; it MUST NOT break Phase II functionality. All foreign key relationships MUST be maintained.
+
+### 10. API Compatibility
+- The chat endpoint MUST accept Phase II JWT tokens. Existing REST API MUST remain functional alongside the new chat API.
+
+### 11. Error Resilience
+- Network failures, database errors, and AI service outages MUST be handled gracefully with informative user feedback.
+
+### 12. Gemini-Specific Configuration
+- The system MUST use `google.generativeai` Python library. It MUST configure the model (gemini-1.5-pro or gemini-1.5-flash). It MUST set up function calling with proper schemas.
+
+### 13. Cost Optimization
+- The system SHOULD use Gemini Flash for standard queries, and reserve Pro for complex reasoning. It MUST implement token usage monitoring.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This Constitution is the highest-level governing document and supersedes all other practices or conventions.
+- Amendments to this Constitution require documentation, review, and an explicit migration plan for existing components.
+- All code reviews and automated checks must validate compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.3.0 | **Ratified**: 2026-01-10 | **Last Amended**: 2026-02-06

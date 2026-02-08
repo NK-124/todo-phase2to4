@@ -1,0 +1,17 @@
+Your todo-chat application has been deployed.
+
+1. If you are using a local Kubernetes cluster like Minikube or Docker Desktop,
+   make sure your Ingress controller is enabled. For Minikube, run: `minikube addons enable ingress`.
+
+2. Add the following to your /etc/hosts file (or C:\Windows\System32\drivers\etc\hosts on Windows)
+   to access the application at the specified host:
+
+   {{- if .Values.ingress.enabled }}
+   {{- $ingressHost := (first .Values.ingress.hosts).host }}
+   127.0.0.1 {{ $ingressHost }}
+   {{- end }}
+
+3. Access the application at:
+   http://{{ (first .Values.ingress.hosts).host }}
+
+You may need to wait a few moments for the Ingress to be fully provisioned.

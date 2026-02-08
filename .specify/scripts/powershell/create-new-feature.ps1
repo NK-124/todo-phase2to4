@@ -4,6 +4,7 @@
 param(
     [switch]$Json,
     [string]$ShortName,
+    [string]$DescriptionFilePath,
     [int]$Number = 0,
     [switch]$Help,
     [Parameter(ValueFromRemainingArguments = $true)]
@@ -28,12 +29,15 @@ if ($Help) {
 }
 
 # Check if feature description provided
-if (-not $FeatureDescription -or $FeatureDescription.Count -eq 0) {
-    Write-Error "Usage: ./create-new-feature.ps1 [-Json] [-ShortName <name>] <feature description>"
+$featureDesc = ""
+if ($PSBoundParameters.ContainsKey('DescriptionFilePath')) {
+    $featureDesc = Get-Content -Path $DescriptionFilePath -Raw
+} elseif ($FeatureDescription -and $FeatureDescription.Count -gt 0) {
+    $featureDesc = ($FeatureDescription -join ' ').Trim()
+} else {
+    Write-Error "No feature description provided (either via direct argument or -DescriptionFilePath)."
     exit 1
 }
-
-$featureDesc = ($FeatureDescription -join ' ').Trim()
 
 # Resolve repository root. Prefer git information when available, but fall back
 # to searching for repository markers so the workflow still functions in repositories that

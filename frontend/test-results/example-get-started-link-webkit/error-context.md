@@ -1,0 +1,66 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [active]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - navigation [ref=e7]:
+            - button "previous" [disabled] [ref=e8]:
+              - img "previous" [ref=e9]
+            - generic [ref=e11]:
+              - generic [ref=e12]: 1/
+              - text: "1"
+            - button "next" [disabled] [ref=e13]:
+              - img "next" [ref=e14]
+          - img
+        - generic [ref=e16]:
+          - link "Next.js 16.1.1 (stale) Turbopack" [ref=e17]:
+            - /url: https://nextjs.org/docs/messages/version-staleness
+            - img [ref=e18]
+            - generic "There is a newer version (16.1.6) available, upgrade recommended!" [ref=e20]: Next.js 16.1.1 (stale)
+            - generic [ref=e21]: Turbopack
+          - img
+      - dialog "Runtime ReferenceError" [ref=e23]:
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - generic [ref=e30]: Runtime ReferenceError
+              - generic [ref=e31]:
+                - button "Copy Error Info" [ref=e32] [cursor=pointer]:
+                  - img [ref=e33]
+                - button "No related documentation found" [disabled] [ref=e35]:
+                  - img [ref=e36]
+                - button "Attach Node.js inspector" [ref=e38] [cursor=pointer]:
+                  - img [ref=e39]
+            - generic [ref=e51]: "Can't find variable: useRouter"
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - paragraph [ref=e55]:
+                - text: Call Stack
+                - generic [ref=e56]: "11"
+              - button "Show 10 ignore-listed frame(s)" [ref=e57] [cursor=pointer]:
+                - text: Show 10 ignore-listed frame(s)
+                - img [ref=e58]
+            - generic [ref=e60]:
+              - generic [ref=e61]:
+                - text: DashboardPage
+                - button "Sourcemapping failed. Click to log cause of error." [ref=e62] [cursor=pointer]:
+                  - img [ref=e63]
+              - text: file:///E:/todo-app-phase2/frontend/.next/dev/static/chunks/_2059d9ec._.js (524:29)
+        - generic [ref=e65]: "1"
+        - generic [ref=e66]: "2"
+    - generic [ref=e71] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e72]:
+        - img [ref=e73]
+      - generic [ref=e78]:
+        - button "Open issues overlay" [ref=e79]:
+          - generic [ref=e80]:
+            - generic [ref=e81]: "0"
+            - generic [ref=e82]: "1"
+          - generic [ref=e83]: Issue
+        - button "Collapse issues badge" [ref=e84]:
+          - img [ref=e85]
+  - 'heading "Application error: a client-side exception has occurred while loading localhost (see the browser console for more information)." [level=2] [ref=e89]'
+```

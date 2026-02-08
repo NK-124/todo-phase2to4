@@ -1,0 +1,28 @@
+# Git Ignore for Full-Stack Todo App (Monorepo)
+
+# Node.js/TypeScript
+node_modules/
+dist/
+build/
+*.log
+.env.local
+.env*.local
+.next/
+out/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+.env
+
+# Universal
+*.tmp
+*.swp
+.vscode/
+.idea/
+coverage/
